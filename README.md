@@ -2,6 +2,9 @@
 
 面向 Python 开源项目的混合符号引导模糊测试与崩溃诊断工具。
 
+- **项目仓库**: https://github.com/tianyingtl/pyconfuzz
+- **已提交上游开源缺陷（实测挖掘）**: [PyCalendar/icalendar#2274](https://github.com/PyCalendar/icalendar/issues/2274)（`icalendar v7.3.3` & `main` 分支未捕获 `AttributeError`）
+
 ## 核心技术架构
 
 本项目综合运用课程核心开源工具链，构建了完整的混合模糊测试（Hybrid Fuzzing）流水线：

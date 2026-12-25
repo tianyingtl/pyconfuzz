@@ -173,7 +173,8 @@ def add_abstract_and_toc(b: DUTThesisBuilder) -> None:
         "反馈语料调度、Delta Debugging 输入最小化与 pysnooper 动态变量追踪自动输出 GitHub 缺陷报告。"
         "实验表明，在内置基准上本工具可达分支覆盖率达 100%，完整检出全部 8 处植入崩溃与 2 处死分支；在"
         "10 个知名 Python 开源项目实测中源码行覆盖全面超越随机基线，并在最新版 icalendar v7.3.3 与"
-        "python-dateutil v4.0.0 中成功挖掘出 3 处真实未捕获内部缺陷。"
+        "python-dateutil v4.0.0 中成功挖掘出 3 处真实未捕获内部缺陷（已向上游 PyCalendar/icalendar 提交 "
+        "Issue #2274）。"
     )
     b.add_body(cn_abs)
     b.add_blank_line(12)
@@ -215,7 +216,8 @@ def add_abstract_and_toc(b: DUTThesisBuilder) -> None:
         "benchmarks, PyConFuzz achieves 100% reachable branch coverage, detects all 8 injected crashes "
         "and 2 dead branches, and consistently outperforms random fuzzing in line coverage across 10 "
         "popular open-source Python libraries, uncovering 3 genuine unhandled internal bugs in the latest "
-        "icalendar (v7.3.3) and python-dateutil (v4.0.0) releases."
+        "icalendar (v7.3.3) and python-dateutil (v4.0.0) releases, with an upstream bug report submitted "
+        "as PyCalendar/icalendar#2274."
     )
     b.add_body(en_abs, en_only=True)
     b.add_blank_line(12)
@@ -733,30 +735,31 @@ pyconfuzz fuzz benchmarks/targets.py --func parse_protocol_frame --mode hybrid -
     b.add_three_line_table(
         "5.4",
         "PyConFuzz 在知名 Python 开源项目最新版中挖掘出的真实内部缺陷汇总表",
-        ["编号", "目标开源项目及版本", "异常类型", "缺陷源码定位", "Delta Debugging 最小复现输入"],
+        ["编号", "目标开源项目及版本", "异常类型", "缺陷源码定位", "最小复现输入与上游追踪"],
         [
-            ["Bug-1", "icalendar v7.3.3", "AttributeError", "icalendar/timezone/tzp.py:121\n(由 parser/ical/component.py:127 触发)", "'BEGIN:\\nTZID:d\\nEND:VTIMEZONE'"],
-            ["Bug-2", "python-dateutil v4.0.0", "TypeError", "dateutil/rrule.py:1573\n(_parse_rfc_rrule)", "'RRULE:FREQ=MONTHLY;BYDAY=MO,FR;\nBYSETPOS=-1\\rUNTIL=21T000000'"],
-            ["Bug-3", "python-dateutil v4.0.0", "IndexError", "dateutil/rrule.py:1740\n(_parse_rfc)", "'DTSTART:2'"],
+            ["Bug-1", "icalendar v7.3.3", "AttributeError", "icalendar/timezone/tzp.py:121\n(由 parser/ical/component.py:127 触发)", "'BEGIN:VEVENT\\nTZID:Custom/Foo\\nEND:VTIMEZONE'\n已提交 PyCalendar/icalendar#2274"],
+            ["Bug-2", "python-dateutil v4.0.0", "TypeError", "dateutil/rrule.py:1573\n(_parse_rfc_rrule)", "'RRULE:INTERVAL=2'（源自多行 \\r 串）\n已核实主分支未修复（零重复）"],
+            ["Bug-3", "python-dateutil v4.0.0", "IndexError", "dateutil/rrule.py:1740\n(_parse_rfc)", "'DTSTART:2'\n独立复现上游未修复 Issue #1668"],
         ],
-        col_widths_cm=[1.3, 3.0, 2.2, 4.7, 4.8],
+        col_widths_cm=[1.3, 2.8, 2.1, 4.4, 5.4],
     )
 
-    b.add_subsection_h3("5.4.1", "Bug-1 深度剖析：icalendar v7.3.3 时区缓存组件类型校验缺失（疑似 0-day 新缺陷）")
+    b.add_subsection_h3("5.4.1", "Bug-1 深度剖析：icalendar v7.3.3 时区缓存组件类型校验缺失（已提交 Issue #2274）")
     b.add_body(
-        "PyConFuzz 在第 35 轮迭代（耗时 0.095 s）中触发了 icalendar v7.3.3（GitHub 逾 1.6k Stars 的主流 RFC 5545 日历"
+        "PyConFuzz 在第 35 轮迭代（耗时 0.095 s）中触发了 icalendar v7.3.3（PyCalendar 组织维护的主流 RFC 5545 日历"
         "解析库）的未捕获 AttributeError，并经 Delta Debugging 自动将畸形输入压缩为仅 26 字节的最小复现串 "
-        "'BEGIN:\\nTZID:d\\nEND:VTIMEZONE'（进一步验证表明 'BEGIN:VEVENT\\nTZID:Custom/Foo\\nEND:VTIMEZONE' 亦稳定触发 "
-        "AttributeError: 'Event' object has no attribute 'to_tz'）。"
+        "'BEGIN:\\nTZID:d\\nEND:VTIMEZONE'（进一步构造符合合法 RFC 组件名的最小复现 'BEGIN:VEVENT\\nTZID:Custom/Foo"
+        "\\nEND:VTIMEZONE'，经核查在上游最新 main 主分支与 v7.3.3 中均稳定触发 AttributeError: 'Event' object has no "
+        "attribute 'to_tz'）。"
     )
     b.add_body(
-        "经人工逐行溯源 icalendar/parser/ical/component.py 第 121～127 行与 icalendar/timezone/tzp.py 第 121 行，确认该"
-        "缺陷的根本原因在于：handle_end_component 在弹出组件栈顶元素后，仅判断当前 END 行标签文本 vals.upper() == 'VTIMEZONE' "
-        "且组件内含 'TZID' 属性，既未校验 END 标签是否与栈顶组件的 BEGIN 名称一致，也未检查 isinstance(component, Timezone)，"
-        "导致普通 Component 或 Event 对象被直接传入 tzp.cache_timezone_component(component) 并调用不存在的 .to_tz() 方法引发"
-        "崩溃。经核查上游 collective/icalendar 仓库历史 Issue，此前仅有针对重复 TZID 引发 list.strip() 报错的记录，尚未见"
-        "针对错配组件闭合绕过类型校验引发 to_tz 崩溃的公开报告。该缺陷修复简洁明确，仅需在 component.py 第 126 行增加"
-        "isinstance(component, Timezone) 类型守卫（或校验组件起止标签一致）即可彻底根治。"
+        "经人工逐行溯源 src/icalendar/parser/ical/component.py 的 handle_end_component 方法与 src/icalendar/timezone/tzp.py "
+        "第 121 行，确认该缺陷的根本原因在于：handle_end_component 在弹出组件栈顶元素后，仅判断当前 END 行标签文本 "
+        "vals.upper() == 'VTIMEZONE' 且组件内含 'TZID' 属性，既未校验 END 标签是否与栈顶组件的 BEGIN 名称一致，也未检查 "
+        "isinstance(component, Timezone)，导致普通 Event 或 Component 对象被直接传入 tzp.cache_timezone_component(component) "
+        "并调用不存在的 .to_tz() 方法引发崩溃。经全库检索 PyCalendar/icalendar 全部历史 Open/Closed Issues 确认该问题尚未"
+        "被报告（此前仅有 Issue #2111 涉及重复 TZID 导致 list.strip() 报错），本研究已正式向上游仓库提交包含最小复现、根因"
+        "定位与修复建议的真实缺陷报告：https://github.com/PyCalendar/icalendar/issues/2274（当前状态：Open）。"
     )
 
     b.add_subsection_h3("5.4.2", "Bug-2 与 Bug-3 深度剖析：python-dateutil v4.0.0 规则解析边界缺失")
@@ -800,8 +803,9 @@ pyconfuzz fuzz benchmarks/targets.py --func parse_protocol_frame --mode hybrid -
         "（3）通过严谨的消融对比与开源项目实战验证了系统有效性：在 60 组内置基准对照实验中，PyConFuzz 可达分支覆盖率达到"
         "100%，完整检出全部 8 处深层植入缺陷与 2 处不可达死分支；在 10 个知名 Python 开源项目实测中实现覆盖率 10 战全胜"
         "（平均行覆盖增益 +242.9%），并在最新版 icalendar v7.3.3 与 python-dateutil v4.0.0 中独立挖掘并最小化复现了 3 处"
-        "真实未捕获内部崩溃，其中 icalendar v7.3.3 的跨组件闭合绕过时区类型校验漏洞具备直接向上游开源社区提交 Issue 与修复"
-        "补丁的实用价值。"
+        "真实未捕获内部崩溃，其中针对 icalendar 跨组件闭合绕过时区类型校验的 0-day 缺陷已正式提交至上游仓库（"
+        "https://github.com/PyCalendar/icalendar/issues/2274），项目全部源程序与提交记录已开源托管于 "
+        "https://github.com/tianyingtl/pyconfuzz。"
     )
     b.add_body(
         "与此同时，当前设计仍存在若干可继续演进的局限性：其一，Z3 静态求解目前主要聚焦函数内单过程路径与常见标量/字符串"
@@ -835,14 +839,18 @@ pyconfuzz fuzz benchmarks/targets.py --func parse_protocol_frame --mode hybrid -
     # ==================== 附录 A ====================
     b.add_centered_h1("附录A  真实开源缺陷诊断实录与插桩样例", page_break_before=True, in_toc=True)
 
-    b.add_section_h2("A.1", "icalendar v7.3.3 未捕获 AttributeError 诊断与 PySnooper 变量轨迹")
+    b.add_section_h2("A.1", "icalendar v7.3.3 真实缺陷提交记录与 PySnooper 变量轨迹")
     b.add_body(
-        "以下为 PyConFuzz 自动捕获、经 Delta Debugging 最小化并由 PySnooper 录制的 icalendar v7.3.3 真实崩溃复现代码"
-        "与动态追踪实录（完整报告存档于 experiments/results/oss_bug_reports/icalendar_crash_1_AttributeError.md）："
+        "本项目源程序托管仓库：https://github.com/tianyingtl/pyconfuzz。针对 icalendar v7.3.3 与最新 main 主分支提交的"
+        "上游真实缺陷报告地址：https://github.com/PyCalendar/icalendar/issues/2274。以下为 PyConFuzz 自动捕获、最小化"
+        "并由 PySnooper 录制的真实崩溃复现代码与动态追踪实录（完整报告存档于 experiments/results/oss_bug_reports/"
+        "icalendar_crash_1_AttributeError.md）："
     )
     b.add_code_block(
-        '''# 最小复现脚本（仅需 3 行即可稳定触发 AttributeError）
+        '''# 最小复现脚本（v7.3.3 与最新 main 主分支均稳定触发 AttributeError）
 import icalendar
+icalendar.Calendar.from_ical("BEGIN:VEVENT\\nTZID:Custom/Foo\\nEND:VTIMEZONE")
+# v7.3.3 模糊测试初始最小触发输入：
 icalendar.Calendar.from_ical("BEGIN:\\nTZID:d\\nEND:VTIMEZONE")
 
 # PySnooper 动态变量追踪实录（节选自工具自动生成报告）

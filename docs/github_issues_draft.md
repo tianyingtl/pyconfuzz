@@ -4,10 +4,10 @@
 
 ---
 
-## Bug #1（强烈推荐优先提交）：`collective/icalendar` (`v7.3.3`)
+## Bug #1（已提交上游官方仓库）：`PyCalendar/icalendar` (`v7.3.3` & `main`)
 
-- **目标仓库**: `https://github.com/collective/icalendar/issues/new`
-- **建议标题**: `Unhandled AttributeError in cache_timezone_component when END:VTIMEZONE closes a non-Timezone component`
+- **真实官方 Issue 链接**: https://github.com/PyCalendar/icalendar/issues/2274 （状态：`Open`）
+- **标题**: `Unhandled AttributeError in cache_timezone_component when END:VTIMEZONE closes a non-Timezone component`
 
 ### 正文（直接复制粘贴即可）
 
@@ -79,10 +79,10 @@ if vals.upper() == "VTIMEZONE" and isinstance(component, Timezone) and "TZID" in
 
 ---
 
-## Bug #2：`dateutil/dateutil` (`v4.0.0`) — 缺少 `FREQ` 导致未捕获 `TypeError`
+## Bug #2：`dateutil/dateutil` (`v4.0.0` & `master`) — 缺少 `FREQ` 导致未捕获 `TypeError`
 
-- **目标仓库**: `https://github.com/dateutil/dateutil/issues/new`
-- **建议标题**: `rrulestr raises unhandled TypeError instead of ValueError when RRULE lacks mandatory FREQ`
+- **目标仓库**: `https://github.com/dateutil/dateutil/issues/new` （注：`dateutil` 组织开启了第三方 OAuth App 访问限制，可直接在浏览器粘贴提交）
+- **建议标题**: `rrulestr raises unhandled TypeError instead of ValueError when RRULE omits mandatory FREQ`
 
 ### 正文（直接复制粘贴即可）
 
