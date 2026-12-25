@@ -1,0 +1,1532 @@
+{
+  "iterations": 400,
+  "seeds": [
+    7,
+    19,
+    42,
+    101,
+    2026
+  ],
+  "targets": {
+    "check_triangle_and_ratio": {
+      "random": {
+        "total_branches": 17,
+        "mean_coverage": 0.4941,
+        "stdev_coverage": 0.0471,
+        "mean_crashes": 0,
+        "max_crashes": 0,
+        "mean_elapsed_sec": 0.002,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 0,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1176,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.3294,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.3294,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.3765,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.4706,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.4941,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.4941,
+            "mean_crashes": 0
+          }
+        ],
+        "sample_crashes": []
+      },
+      "ast": {
+        "total_branches": 17,
+        "mean_coverage": 0.6353,
+        "stdev_coverage": 0.044,
+        "mean_crashes": 0,
+        "max_crashes": 0,
+        "mean_elapsed_sec": 0.003,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 0,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1176,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.1176,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.1176,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.1176,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.1411,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.2118,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.3294,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.4,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.4941,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.5412,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.6,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.6118,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.6353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.6353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.6353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.6353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.6353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.6353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.6353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.6353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.6353,
+            "mean_crashes": 0
+          }
+        ],
+        "sample_crashes": []
+      },
+      "hybrid": {
+        "total_branches": 17,
+        "mean_coverage": 0.9412,
+        "stdev_coverage": 0.0,
+        "mean_crashes": 1,
+        "max_crashes": 1,
+        "mean_elapsed_sec": 0.0042,
+        "dead_branches_detected": 1,
+        "z3_seeds_generated": 13,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1176,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 1
+          }
+        ],
+        "sample_crashes": [
+          {
+            "signature": "AssertionError@<__pyconfuzz_target__>:32 in check_triangle_and_ratio",
+            "exception_type": "AssertionError",
+            "minimized_args": {
+              "a": "777",
+              "b": "777",
+              "c": "777"
+            },
+            "discovered_at_iter": 5,
+            "seed_source": "z3",
+            "has_snoop_trace": true
+          }
+        ]
+      }
+    },
+    "parse_protocol_frame": {
+      "random": {
+        "total_branches": 21,
+        "mean_coverage": 0.2381,
+        "stdev_coverage": 0.0,
+        "mean_crashes": 0,
+        "max_crashes": 0,
+        "mean_elapsed_sec": 0.0025,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 0,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1905,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.2286,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.2286,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.2381,
+            "mean_crashes": 0
+          }
+        ],
+        "sample_crashes": []
+      },
+      "ast": {
+        "total_branches": 21,
+        "mean_coverage": 0.6095,
+        "stdev_coverage": 0.0467,
+        "mean_crashes": 0,
+        "max_crashes": 0,
+        "mean_elapsed_sec": 0.0032,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 0,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.0952,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.4762,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.4952,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.5143,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.5143,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.5143,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.5143,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.5333,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.5333,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.5524,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.5524,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.5524,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.5524,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.5714,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.5905,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.5905,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.5905,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.6095,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.6095,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.6095,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.6095,
+            "mean_crashes": 0
+          }
+        ],
+        "sample_crashes": []
+      },
+      "hybrid": {
+        "total_branches": 21,
+        "mean_coverage": 1.0,
+        "stdev_coverage": 0.0,
+        "mean_crashes": 3,
+        "max_crashes": 3,
+        "mean_elapsed_sec": 0.0063,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 15,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.0952,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.9524,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.9524,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.9619,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.981,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.981,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.9905,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 1.0,
+            "mean_crashes": 3
+          }
+        ],
+        "sample_crashes": [
+          {
+            "signature": "IndexError@<__pyconfuzz_target__>:60 in parse_protocol_frame",
+            "exception_type": "IndexError",
+            "minimized_args": {
+              "payload": "'HDR:\\\\/xX!END'"
+            },
+            "discovered_at_iter": 6,
+            "seed_source": "z3",
+            "has_snoop_trace": true
+          },
+          {
+            "signature": "ZeroDivisionError@<__pyconfuzz_target__>:75 in parse_protocol_frame",
+            "exception_type": "ZeroDivisionError",
+            "minimized_args": {
+              "payload": "'HDR:SYNC='"
+            },
+            "discovered_at_iter": 9,
+            "seed_source": "z3",
+            "has_snoop_trace": true
+          },
+          {
+            "signature": "RuntimeError@<__pyconfuzz_target__>:92 in parse_protocol_frame",
+            "exception_type": "RuntimeError",
+            "minimized_args": {
+              "payload": "'CMD#RESET!;'"
+            },
+            "discovered_at_iter": 13,
+            "seed_source": "z3",
+            "has_snoop_trace": true
+          }
+        ]
+      }
+    },
+    "evaluate_pricing_rule": {
+      "random": {
+        "total_branches": 17,
+        "mean_coverage": 0.3765,
+        "stdev_coverage": 0.0471,
+        "mean_crashes": 0,
+        "max_crashes": 0,
+        "mean_elapsed_sec": 0.0023,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 0,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1294,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.2353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.2588,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.3059,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.3059,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.3294,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.3294,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.3529,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.3529,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.3529,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.3529,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.3529,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.3529,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.3529,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.3529,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.3529,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.3764,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.3764,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.3764,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.3764,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.3764,
+            "mean_crashes": 0
+          }
+        ],
+        "sample_crashes": []
+      },
+      "ast": {
+        "total_branches": 17,
+        "mean_coverage": 0.7412,
+        "stdev_coverage": 0.0288,
+        "mean_crashes": 0,
+        "max_crashes": 0,
+        "mean_elapsed_sec": 0.0041,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 0,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1765,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.2353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.2353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.2353,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.6471,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.6589,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.6941,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.7059,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.7177,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.7177,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.7177,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.7177,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.7412,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.7412,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.7412,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.7412,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.7412,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.7412,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.7412,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.7412,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.7412,
+            "mean_crashes": 0
+          }
+        ],
+        "sample_crashes": []
+      },
+      "hybrid": {
+        "total_branches": 17,
+        "mean_coverage": 0.9412,
+        "stdev_coverage": 0.0,
+        "mean_crashes": 2,
+        "max_crashes": 2,
+        "mean_elapsed_sec": 0.0045,
+        "dead_branches_detected": 1,
+        "z3_seeds_generated": 13,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1176,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.9412,
+            "mean_crashes": 2
+          }
+        ],
+        "sample_crashes": [
+          {
+            "signature": "AssertionError@<__pyconfuzz_target__>:89 in evaluate_pricing_rule",
+            "exception_type": "AssertionError",
+            "minimized_args": {
+              "base": "919",
+              "discount": "501",
+              "tier": "9"
+            },
+            "discovered_at_iter": 5,
+            "seed_source": "z3",
+            "has_snoop_trace": true
+          },
+          {
+            "signature": "ZeroDivisionError@<__pyconfuzz_target__>:90 in evaluate_pricing_rule",
+            "exception_type": "ZeroDivisionError",
+            "minimized_args": {
+              "base": "689",
+              "discount": "41",
+              "tier": "9"
+            },
+            "discovered_at_iter": 6,
+            "seed_source": "z3",
+            "has_snoop_trace": true
+          }
+        ]
+      }
+    },
+    "schedule_window_validator": {
+      "random": {
+        "total_branches": 18,
+        "mean_coverage": 0.5,
+        "stdev_coverage": 0.0,
+        "mean_crashes": 0,
+        "max_crashes": 0,
+        "mean_elapsed_sec": 0.0031,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 0,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1222,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.4555,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.5,
+            "mean_crashes": 0
+          }
+        ],
+        "sample_crashes": []
+      },
+      "ast": {
+        "total_branches": 18,
+        "mean_coverage": 0.7222,
+        "stdev_coverage": 0.0,
+        "mean_crashes": 1,
+        "max_crashes": 1,
+        "mean_elapsed_sec": 0.0086,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 0,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1667,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 0.2222,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 0.6111,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 0.6111,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 0.6445,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 0.6889,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 0.6889,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 0.7,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 0.7,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 0.7,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 0.7111,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 0.7111,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 0.7111,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 0.7222,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 0.7222,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 0.7222,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 0.7222,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 0.7222,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 0.7222,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 0.7222,
+            "mean_crashes": 1
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 0.7222,
+            "mean_crashes": 1
+          }
+        ],
+        "sample_crashes": []
+      },
+      "hybrid": {
+        "total_branches": 18,
+        "mean_coverage": 1.0,
+        "stdev_coverage": 0.0,
+        "mean_crashes": 2,
+        "max_crashes": 2,
+        "mean_elapsed_sec": 0.0103,
+        "dead_branches_detected": 0,
+        "z3_seeds_generated": 12,
+        "avg_curve": [
+          {
+            "iter": 1,
+            "mean_coverage": 0.1111,
+            "mean_crashes": 0
+          },
+          {
+            "iter": 20,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 40,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 60,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 80,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 100,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 120,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 140,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 160,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 180,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 200,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 220,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 240,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 260,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 280,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 300,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 320,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 340,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 360,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 380,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          },
+          {
+            "iter": 400,
+            "mean_coverage": 1.0,
+            "mean_crashes": 2
+          }
+        ],
+        "sample_crashes": [
+          {
+            "signature": "ZeroDivisionError@<__pyconfuzz_target__>:137 in schedule_window_validator",
+            "exception_type": "ZeroDivisionError",
+            "minimized_args": {
+              "start": "0",
+              "end": "360",
+              "step": "0",
+              "tag": "''"
+            },
+            "discovered_at_iter": 4,
+            "seed_source": "z3",
+            "has_snoop_trace": true
+          },
+          {
+            "signature": "IndexError@<__pyconfuzz_target__>:126 in schedule_window_validator",
+            "exception_type": "IndexError",
+            "minimized_args": {
+              "start": "0",
+              "end": "360",
+              "step": "15",
+              "tag": "'CRON_    '"
+            },
+            "discovered_at_iter": 7,
+            "seed_source": "z3",
+            "has_snoop_trace": true
+          }
+        ]
+      }
+    }
+  }
+}
