@@ -1,7 +1,7 @@
-"""大连理工大学本科毕业论文（设计）标准文档生成脚本。
+"""2026 年开源软件基础课程大作业报告生成脚本。
 
 直接读取真实实验结果（benchmark_results.json / oss_fuzz_results.json / 真实 Bug 报告），
-生成严格符合大连理工大学本科毕业论文（设计）排版规范的 .docx 文档与同步 Markdown 源码。
+生成规范排版的课程大作业 .docx 文档与同步 Markdown 源码。
 """
 
 from __future__ import annotations
@@ -28,24 +28,16 @@ OUT_MD = ROOT / "docs" / "thesis.md"
 
 
 def add_cover_and_front_matter(b: DUTThesisBuilder) -> None:
-    """第 1 节：封面与封二（无页眉页脚）。"""
+    """第 1 节：课程大作业封面（无页眉页脚）。"""
     b.add_blank_line(14)
 
     p_top = b.doc.add_paragraph()
     p_top.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_top.paragraph_format.space_before = Pt(12)
-    p_top.paragraph_format.space_after = Pt(28)
+    p_top.paragraph_format.space_after = Pt(36)
     _disable_snap_to_grid(p_top)
-    r_top = p_top.add_run("大连理工大学本科毕业论文（设计）")
+    r_top = p_top.add_run("2026年开源软件基础课程大作业")
     _set_run_fonts(r_top, cn_font="宋体", en_font="Times New Roman", size_pt=24.0, bold=True)
-
-    p_sub = b.doc.add_paragraph()
-    p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_sub.paragraph_format.space_before = Pt(0)
-    p_sub.paragraph_format.space_after = Pt(24)
-    _disable_snap_to_grid(p_sub)
-    r_sub = p_sub.add_run("（2026年开源软件基础课程大作业）")
-    _set_run_fonts(r_sub, cn_font="宋体", en_font="Times New Roman", size_pt=14.0, bold=False)
 
     # 中文题目：华文细黑，加黑，二号 (22pt)，多倍行距 1.25，段前段后 0
     p_cn = b.doc.add_paragraph()
@@ -69,91 +61,30 @@ def add_cover_and_front_matter(b: DUTThesisBuilder) -> None:
     r_en = p_en.add_run(EN_TITLE)
     _set_run_fonts(r_en, cn_font="Times New Roman", en_font="Times New Roman", size_pt=16.0, bold=True)
 
-    for _ in range(4):
+    for _ in range(5):
         b.add_blank_line(14)
 
-    # 封面信息栏（宋体小三 15pt，留标准下划线填写区）
+    # 封面信息栏（宋体小三 15pt，明确注明组员/个人与仓库信息）
     fields = [
         ("学    院：", "__________________________"),
         ("专    业：", "__________________________"),
+        ("组员信息：", "单人独立完成              "),
         ("学生姓名：", "__________________________"),
         ("学    号：", "__________________________"),
-        ("指导教师：", "__________________________"),
-        ("评阅教师：", "__________________________"),
+        ("任课教师：", "__________________________"),
+        ("代码仓库：", "github.com/tianyingtl/pyconfuzz"),
         ("完成日期：", "2026 年 12 月             "),
     ]
     for label, placeholder in fields:
         pf = b.doc.add_paragraph()
         pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
-        pf.paragraph_format.left_indent = Pt(95)
-        pf.paragraph_format.line_spacing = 1.6
+        pf.paragraph_format.left_indent = Pt(78)
+        pf.paragraph_format.line_spacing = 1.55
         pf.paragraph_format.space_before = Pt(2)
         pf.paragraph_format.space_after = Pt(2)
         _disable_snap_to_grid(pf)
         rl = pf.add_run(label + placeholder)
         _set_run_fonts(rl, cn_font="宋体", en_font="Times New Roman", size_pt=15.0)
-
-    # 封二
-    b.add_page_break()
-    for _ in range(5):
-        b.add_blank_line(16)
-    p_u1 = b.doc.add_paragraph()
-    p_u1.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_u1.paragraph_format.space_after = Pt(10)
-    _disable_snap_to_grid(p_u1)
-    ru1 = p_u1.add_run("大连理工大学")
-    _set_run_fonts(ru1, cn_font="宋体", en_font="Times New Roman", size_pt=18.0)
-
-    p_u2 = b.doc.add_paragraph()
-    p_u2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    _disable_snap_to_grid(p_u2)
-    ru2 = p_u2.add_run("Dalian University of Technology")
-    _set_run_fonts(ru2, cn_font="Times New Roman", en_font="Times New Roman", size_pt=12.0)
-
-    # 第 2 节：原创性声明与使用授权声明（有页眉，无页码）
-    b.new_section(header_text=CN_TITLE, page_num_fmt=None)
-    b.add_centered_h1("原创性声明", page_break_before=False, in_toc=False)
-    for para in [
-        "本人郑重声明：本人所呈交的课程大作业及设计报告，是在独立研究与工程实践基础上取得的原创成果。文中凡引用他人已经发表或未发表的成果、数据、开源类库和观点等，均已明确注明出处。除文中已经注明引用的内容外，不包含任何其他个人或集体已经发表或撰写过的作品成果。",
-        "本声明的法律责任由本人承担。",
-    ]:
-        p = b.doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        p.paragraph_format.line_spacing = 1.25
-        p.paragraph_format.first_line_indent = Pt(30)
-        p.paragraph_format.space_before = Pt(6)
-        p.paragraph_format.space_after = Pt(6)
-        _disable_snap_to_grid(p)
-        r = p.add_run(para)
-        _set_run_fonts(r, cn_font="宋体", en_font="Times New Roman", size_pt=15.0)
-
-    b.add_blank_line(24)
-    ps1 = b.doc.add_paragraph()
-    ps1.paragraph_format.left_indent = Pt(24)
-    _disable_snap_to_grid(ps1)
-    rs1 = ps1.add_run("作者签名：__________________        日  期：2026 年 12 月 ____ 日")
-    _set_run_fonts(rs1, cn_font="宋体", en_font="Times New Roman", size_pt=15.0)
-
-    b.add_page_break()
-    b.add_centered_h1("关于使用授权的声明", page_break_before=False, in_toc=False)
-    p_auth = b.doc.add_paragraph()
-    p_auth.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p_auth.paragraph_format.line_spacing = 1.25
-    p_auth.paragraph_format.first_line_indent = Pt(30)
-    p_auth.paragraph_format.space_before = Pt(6)
-    p_auth.paragraph_format.space_after = Pt(6)
-    _disable_snap_to_grid(p_auth)
-    r_auth = p_auth.add_run(
-        "本人在课程考核期间所完成的毕业设计格式课程大作业及相关源程序、实验记录与文档资料，同意按学校及课程教学要求进行存档、检索与教学评阅。本工具源程序遵循开源协议发布于个人 GitHub 仓库，所有实验数据均在本地独立复现并经过严格核验。"
-    )
-    _set_run_fonts(r_auth, cn_font="宋体", en_font="Times New Roman", size_pt=15.0)
-
-    b.add_blank_line(24)
-    ps2 = b.doc.add_paragraph()
-    ps2.paragraph_format.left_indent = Pt(24)
-    _disable_snap_to_grid(ps2)
-    rs2 = ps2.add_run("论文作者签名：______________        日  期：2026 年 12 月 ____ 日")
-    _set_run_fonts(rs2, cn_font="宋体", en_font="Times New Roman", size_pt=15.0)
 
 
 def add_abstract_and_toc(b: DUTThesisBuilder) -> None:
@@ -235,7 +166,7 @@ def add_abstract_and_toc(b: DUTThesisBuilder) -> None:
 
 
 def build_body(b: DUTThesisBuilder, bench: dict, oss: list[dict]) -> None:
-    """第 4 节：正文部分（引言至致谢，阿拉伯数字从 -1- 开始连续编排）。"""
+    """第 3 节：正文部分（引言至附录A，阿拉伯数字从 -1- 开始连续编排）。"""
     b.new_section(header_text=CN_TITLE, page_num_fmt="decimal", restart_at_1=True)
 
     # ==================== 引言 ====================
@@ -895,14 +826,6 @@ rrulestr("DTSTART:2")
 +    else:
 +        __pyconfuzz_hit__(2)
      return x - 1''',
-    )
-
-    # ==================== 致谢 ====================
-    b.add_centered_h1("致谢", page_break_before=True, in_toc=True)
-    b.add_body(
-        "感谢《开源软件基础》课程任课教师与助教团队在课程期间对开源软件生态、程序静态/动态分析工具链及软件工程实证"
-        "研究方法的系统讲授与启发。同时感谢 Python、Z3、LibCST、PySnooper 以及所有被测开源项目社区维护者的持续开源"
-        "贡献，使得本次混合模糊测试工具的设计、实证评测与真实缺陷发现工作得以顺利完成。"
     )
 
 
