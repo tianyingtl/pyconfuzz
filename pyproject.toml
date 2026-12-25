@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyconfuzz"
+version = "0.1.0"
+description = "面向Python开源项目的混合符号引导模糊测试与崩溃诊断工具"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "libcst>=1.1.0",
+    "z3-solver>=4.12.0",
+    "pysnooper>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "matplotlib>=3.8.0",
+    "python-docx>=1.1.0",
+]
+
+[project.scripts]
+pyconfuzz = "pyconfuzz.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
